@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Resume Analyzer{% endblock %}
+{% block content %}
+<section class="dashboard-container" style="max-width: 900px; margin: 40px auto; padding: 20px;">
+    <h2 style="text-align: center; margin-bottom: 30px;"><b>Analytics Dashboard</b></h2>
+
+    <!-- KPI Metrics Cards -->
+    <div style="display: flex; justify-content: space-between; margin-bottom: 40px;">
+        <div
+            style="background: #f8f9fa; padding: 20px; border-radius: 8px; width: 30%; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <h3 style="margin: 0; color: #555;">Total Analyzed</h3>
+            <p style="font-size: 32px; font-weight: bold; color: #333; margin: 10px 0 0 0;">{{ metrics.total }}</p>
+        </div>
+        <div
+            style="background: #f8f9fa; padding: 20px; border-radius: 8px; width: 30%; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <h3 style="margin: 0; color: #555;">Average Score</h3>
+            <p style="font-size: 32px; font-weight: bold; color: #4CAF50; margin: 10px 0 0 0;">{{ metrics.avg_score }}%
+            </p>
+        </div>
+        <div
+            style="background: #f8f9fa; padding: 20px; border-radius: 8px; width: 30%; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <h3 style="margin: 0; color: #555;">Top Score</h3>
+            <p style="font-size: 32px; font-weight: bold; color: #2196F3; margin: 10px 0 0 0;">{{ metrics.top_score }}%
+            </p>
+        </div>
+    </div>
+
+    <!-- History Table -->
+    <h3 style="margin-bottom: 15px;">Recent Uploads History</h3>
+    <table
+        style="width: 100%; border-collapse: collapse; text-align: left; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <thead>
+            <tr style="background-color: #2c3e50; color: white;">
+                <th style="padding: 15px; border: 1px solid #ddd;">File Name</th>
+                <th style="padding: 15px; border: 1px solid #ddd;">Match Score</th>
+                <th style="padding: 15px; border: 1px solid #ddd;">System ID</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Loop through the Python tuples passed from main.py -->
+            {% for row in resumes %}
+            <tr style="border-bottom: 1px solid #eee;">
+                <!-- row[1] is the original_filename -->
+                <td style="padding: 15px; border: 1px solid #ddd;">{{ row[1] }}</td>
+
+                <!-- row[2] is the match_score with dynamic color coding and NULL handling -->
+                {% if row[2] is not none and row[2] > 70 %}
+                <td style="padding: 15px; border: 1px solid #ddd; font-weight: bold; color: green;">
+                    {{ row[2] }}%
+                </td>
+                {% elif row[2] is not none and row[2] > 40 %}
+                <td style="padding: 15px; border: 1px solid #ddd; font-weight: bold; color: orange;">
+                    {{ row[2] }}%
+                </td>
+                {% elif row[2] is not none %}
+                <td style="padding: 15px; border: 1px solid #ddd; font-weight: bold; color: red;">
+                    {{ row[2] }}%
+                </td>
+                {% else %}
+                <td style="padding: 15px; border: 1px solid #ddd; font-weight: bold; color: gray;">
+                    N/A
+                </td>
+                {% endif %}
+
+                <!-- row[0] is the unique_id (sliced to show only the first 8 characters) -->
+                <td style="padding: 15px; border: 1px solid #ddd; font-size: 0.9em; color: #7f8c8d;">
+                    {{ row[0][:8] }}...
+                </td>
+            </tr>
+            {% else %}
+            <!-- Displays if the database is completely empty -->
+            <tr>
+                <td colspan="3" style="padding: 20px; text-align: center; color: #666;">No resumes analyzed yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

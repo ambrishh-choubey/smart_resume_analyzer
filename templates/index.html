@@ -1,0 +1,20 @@
+
+{% extends "base.html" %}
+{% block title %}Resume Analyzer-Improve resume{% endblock %}
+{% block content %}
+<nav class="common">
+
+    <p class="fade-in"> Analyze your resume,<br>
+measure ATS compatibility,<br>
+discover missing skills,<br>
+and receive AI-powered recommendations.<b>AI</b></p>
+<div class="logo fade-in">
+    <img class="image" src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" width="400">
+    <a href="\resume">
+        <BUTTOn id="upload-btn">upload resume </BUTTOn>
+    </a>
+</div>
+
+
+</nav>
+{% endblock %}

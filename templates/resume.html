@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Resume Analyzer-Improve resume{% endblock %}
+{% block content %}
+<section class="upload-container">
+    <h2><b>Upload your Resume</b></h2>
+    <p>you can choose file to upload your resume 
+    And then analyze your resume file</p>
+    
+    <!-- NEW: Results Section (Only displays if a score is returned) -->
+    {% if score is not none %}
+    <div class="results-card" style="margin: 20px auto; padding: 20px; max-width: 600px; border: 2px solid #4CAF50; border-radius: 10px; background-color: #f9f9f9; text-align: left;">
+        <h3 style="color: #2c3e50; margin-top: 0;">Analysis Complete!</h3>
+        <p style="font-size: 1.2em;"><strong>Match Score:</strong> 
+{% if score is defined %}
+    {% if score > 70 %}
+        <!-- your existing green text code -->
+    {% elif score > 40 %}
+        <!-- your existing orange text code -->
+    {% else %}
+        <!-- your existing red text code -->
+    {% endif %}
+{% endif %}
+        </p>
+        
+        <h4 style="margin-bottom: 5px;">Missing Keywords to Consider Adding:</h4>
+        <ul style="margin-top: 0;">
+            {% for word in missing_keywords %}
+                <li>{{ word }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+    <!-- END RESULTS SECTION -->
+
+   <div class="upload-card">
+        <form action="/resume" method="post" class="dropzone" id="myDropzone" enctype="multipart/form-data">
+           <div class="fallback">
+            <label class="form-label">Upload Resume (PDF/DOCX)</label>
+               <div id="fileInput">
+                    <div class="file-input-group">
+                       <input name="file1" type="file" class="file-input" accept=".pdf, .docs , .docx">
+                       <input type="hidden" name="uuid" value="{{my_id}}">
+                       <button type="button" class="remove-file-btn" onclick="removeFileInput(this)" disabled>
+                        <i class="fas fa-trash"></i>
+                       </button>
+                    </div>
+                <label class="form-label">Job Description</label>
+                </div>
+                <textarea rows="8" name="text" id="text" placeholder="Type job description"></textarea>
+            </div>
+            <button class="upload" type="submit">Analyze Resume</button>
+        </form>
+    </div>
+</section>
+<img class="image" src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" width="400">
+
+{% endblock %}
